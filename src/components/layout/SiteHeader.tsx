@@ -89,7 +89,7 @@ export const SiteHeader: React.FC = () => {
     : SEARCH_ITEMS.slice(0, 6);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `font-label text-label-lg py-xs transition-colors duration-state-change ease-state-change whitespace-nowrap ${
+    `font-label text-sm xl:text-label-lg py-xs transition-colors duration-state-change ease-state-change whitespace-nowrap ${
       isActive
         ? 'text-primary border-b-2 border-accent-cyan'
         : 'text-on-surface hover:text-primary border-b-2 border-transparent'
@@ -97,7 +97,7 @@ export const SiteHeader: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-subtle">
-      <div className="max-w-[1280px] mx-auto px-lg lg:px-xl h-20 flex items-center justify-between gap-md">
+      <div className="max-w-[1280px] mx-auto px-md sm:px-lg xl:px-xl h-20 flex items-center justify-between gap-sm xl:gap-md">
         <Link
           to="/"
           className="inline-flex items-center gap-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded"
@@ -108,18 +108,18 @@ export const SiteHeader: React.FC = () => {
             <img
               src={SITE_CONFIG.logos.horizontalLockupFallback}
               alt="SPAN"
-              className="h-10 w-auto object-contain"
+              className="h-9 xl:h-10 w-auto object-contain"
               width={132}
               height={40}
             />
           </picture>
-          <span className="hidden sm:inline-block border-l border-outline-subtle pl-sm font-label text-label-sm text-muted tracking-wide">
+          <span className="hidden 2xl:inline-block border-l border-outline-subtle pl-sm font-label text-label-sm text-muted tracking-wide">
             Welfare Charitable Trust
           </span>
         </Link>
 
         {/* Primary Desktop Navigation */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-lg">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-md xl:gap-lg">
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
@@ -132,7 +132,7 @@ export const SiteHeader: React.FC = () => {
             <div className="inline-flex items-center gap-xs">
               <NavLink
                 to="/initiatives"
-                className={`font-label text-label-lg py-xs transition-colors duration-state-change ease-state-change whitespace-nowrap ${
+                className={`font-label text-sm xl:text-label-lg py-xs transition-colors duration-state-change ease-state-change whitespace-nowrap ${
                   isInitiativesActive
                     ? 'text-primary border-b-2 border-accent-cyan'
                     : 'text-on-surface hover:text-primary border-b-2 border-transparent'
@@ -240,7 +240,7 @@ export const SiteHeader: React.FC = () => {
             href={SITE_CONFIG.externalPortals.spanNikah}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-xs px-md py-sm rounded bg-surface-ice text-primary border border-outline-subtle font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            className="hidden sm:inline-flex items-center gap-xs px-sm xl:px-md py-sm rounded bg-surface-ice text-primary border border-outline-subtle font-label text-sm xl:text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-surface-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           >
             <span>SPAN Nikah</span>
             <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -248,7 +248,7 @@ export const SiteHeader: React.FC = () => {
 
           <Link
             to="/get-assistance"
-            className="hidden sm:inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2"
+            className="hidden sm:inline-flex items-center justify-center gap-sm px-md xl:px-lg py-sm rounded bg-primary text-on-primary font-label text-sm xl:text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2"
           >
             <span>Get Assistance</span>
           </Link>

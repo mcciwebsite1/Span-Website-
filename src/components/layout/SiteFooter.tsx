@@ -8,7 +8,11 @@ export const SiteFooter: React.FC = () => {
       <div className="max-w-[1280px] mx-auto px-lg lg:px-xl">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-xl pb-xl border-b border-outline-subtle">
           <div className="md:col-span-4 flex flex-col gap-md">
-            <Link to="/" className="self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+            <Link
+              to="/"
+              aria-label="SPAN Welfare Charitable Trust — Home"
+              className="self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded"
+            >
               <picture>
                 <source srcSet={SITE_CONFIG.logos.stackedLockup} type="image/webp" />
                 <img

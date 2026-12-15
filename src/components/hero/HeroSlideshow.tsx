@@ -138,7 +138,7 @@ export const HeroSlideshow: React.FC = () => {
           </div>
 
           {/* BOTTOM RIGHT: Dynamic Active Institution Details & Minimal Controls */}
-          <div className="w-full max-w-md flex flex-col gap-sm" aria-live="polite">
+          <div className="w-full max-w-md flex flex-col justify-between gap-sm min-h-[172px]" aria-live="polite">
             <div className="flex items-center gap-md min-h-[52px]">
               <img
                 src={active.logo}
@@ -153,7 +153,7 @@ export const HeroSlideshow: React.FC = () => {
               </div>
             </div>
 
-            <p className="font-body text-body-sm text-on-surface/90 text-pretty min-h-[44px]">
+            <p className="font-body text-body-sm text-on-surface/90 text-pretty min-h-[72px]">
               {active.shortDesc}
             </p>
 

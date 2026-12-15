@@ -12,5 +12,5 @@ dist/
 Thumbs.db
 
 # Local private working drafts & duplicate raw Stitch export dumps
-Assets/
-.stitch/exports/
+/Assets/
+/.stitch/exports/

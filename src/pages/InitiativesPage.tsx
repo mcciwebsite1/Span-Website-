@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { COMMUNITY_INITIATIVES, INSTITUTION_PILLARS } from '../data/institutions';
+import { RealisticRiverCanvas } from '../components/shared/RealisticRiverCanvas';
 import { usePageMeta } from '../utils/seo';
 
 export const InitiativesPage: React.FC = () => {
@@ -122,36 +123,12 @@ export const InitiativesPage: React.FC = () => {
                   </article>
 
                   {idx < INSTITUTION_PILLARS.length - 1 && (
-                    <div className="h-14 flex items-center justify-center overflow-hidden" aria-hidden="true">
-                      <svg
-                        className="w-full max-w-3xl h-full"
-                        viewBox="0 0 720 56"
-                        fill="none"
-                        preserveAspectRatio="none"
-                      >
-                        <path
-                          d={
-                            idx % 2 === 0
-                              ? 'M180 4 C 240 44, 480 12, 540 52'
-                              : 'M540 4 C 480 44, 240 12, 180 52'
-                          }
-                          stroke="#7DD3FC"
-                          strokeOpacity="0.45"
-                          strokeWidth="14"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d={
-                            idx % 2 === 0
-                              ? 'M180 6 C 242 46, 482 14, 540 54'
-                              : 'M540 6 C 482 46, 242 14, 180 54'
-                          }
-                          stroke="#00BCE4"
-                          strokeOpacity="0.45"
-                          strokeWidth="3"
-                          strokeLinecap="round"
-                        />
-                      </svg>
+                    <div className="relative h-16 flex items-center justify-center overflow-hidden" aria-hidden="true">
+                      <RealisticRiverCanvas
+                        preset="initiatives-bridge"
+                        speed={1.08}
+                        className={`w-full max-w-3xl h-full ${idx % 2 === 1 ? '-scale-x-100' : ''}`}
+                      />
                     </div>
                   )}
                 </React.Fragment>

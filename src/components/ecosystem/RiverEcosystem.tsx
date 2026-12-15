@@ -1,120 +1,50 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { INSTITUTION_PILLARS } from '../../data/institutions';
 import { SITE_CONFIG } from '../../data/siteConfig';
+import { RealisticRiverCanvas } from '../shared/RealisticRiverCanvas';
 
-const DESKTOP_RIVERS = [
-  {
-    id: 0,
-    main: 'M364,228 C332,172 288,162 246,138 C212,120 186,126 146,136',
-    sub: 'M358,232 C328,180 286,167 242,143 C210,126 186,130 150,139',
-    glint: 'M355,223 C325,171 282,158 240,135 C208,118 184,124 148,134',
-    gradId: 'ecoActiveRiverTL',
-    x1: 380,
-    y1: 240,
-    x2: 146,
-    y2: 136,
-  },
-  {
-    id: 1,
-    main: 'M358,256 C322,282 298,334 252,354 C216,368 184,358 148,348',
-    sub: 'M362,260 C326,287 302,338 256,358 C220,372 188,362 152,351',
-    glint: 'M352,259 C318,284 294,335 248,355 C214,368 186,360 150,349',
-    gradId: 'ecoActiveRiverBL',
-    x1: 380,
-    y1: 240,
-    x2: 148,
-    y2: 348,
-  },
-  {
-    id: 2,
-    main: 'M400,224 C442,202 476,144 524,132 C554,124 580,130 614,136',
-    sub: 'M403,228 C446,207 480,148 528,136 C556,128 582,133 610,139',
-    glint: 'M406,220 C448,199 482,140 528,129 C555,121 580,127 610,134',
-    gradId: 'ecoActiveRiverTR',
-    x1: 380,
-    y1: 240,
-    x2: 614,
-    y2: 136,
-  },
-  {
-    id: 3,
-    main: 'M402,256 C446,294 476,318 522,340 C552,354 580,350 614,346',
-    sub: 'M398,260 C442,299 472,322 518,344 C548,358 576,354 610,349',
-    glint: 'M408,259 C450,297 480,320 526,342 C554,355 580,351 610,347',
-    gradId: 'ecoActiveRiverBR',
-    x1: 380,
-    y1: 240,
-    x2: 614,
-    y2: 346,
-  },
+const NODE_POSITIONS: Array<{ left: string; top: string }> = [
+  { left: '16%', top: '25%' }, // 0: MCCI (Top-Left)
+  { left: '16%', top: '76%' }, // 1: SPAN International Academy (Bottom-Left)
+  { left: '84%', top: '25%' }, // 2: Darul Qaza (Top-Right)
+  { left: '84%', top: '76%' }, // 3: SPAN Nikah (Bottom-Right)
 ];
 
 export const RiverEcosystem: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [inView, setInView] = useState(true);
-  const sectionRef = useRef<HTMLElement>(null);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
+  );
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        setInView(entries[0]?.isIntersecting ?? true);
-      },
-      { threshold: 0.05 },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
+    const mq = window.matchMedia('(min-width: 1024px)');
+    setIsDesktop(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, []);
 
   const active = INSTITUTION_PILLARS[activeIndex];
 
-  const renderNodeButton = (idx: number, alignClass = '') => {
-    const pillar = INSTITUTION_PILLARS[idx];
-    const isActive = activeIndex === idx;
-    return (
-      <button
-        key={pillar.id}
-        type="button"
-        data-eco-node={idx}
-        aria-pressed={isActive}
-        onClick={() => setActiveIndex(idx)}
-        onMouseEnter={() => setActiveIndex(idx)}
-        onFocus={() => setActiveIndex(idx)}
-        className={`eco-node group flex items-center gap-sm px-xs py-xs border-b-2 text-left transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan rounded-t ${isActive
-            ? 'border-accent-cyan'
-            : 'border-transparent hover:border-secondary/50'
-          } ${alignClass}`}
-      >
-        <img
-          src={pillar.logo}
-          alt={pillar.logoAlt}
-          className={`h-10 w-auto max-w-[160px] object-contain shrink-0 transition-transform duration-state-change ${isActive ? 'scale-[1.04]' : 'opacity-90 group-hover:opacity-100'
-            }`}
-        />
-        {pillar.id === 'mcci' ? (
-          <span
-            className={`font-headline text-label-lg leading-tight ${isActive ? 'text-primary' : 'text-on-surface'
-              }`}
-          >
-            MCCI
-          </span>
-        ) : (
-          <span className="sr-only">{pillar.name}</span>
-        )}
-      </button>
-    );
-  };
-
   return (
     <section
-      ref={sectionRef}
       id="ecosystem"
       aria-label="SPAN Institutional Ecosystem"
       className="relative overflow-hidden bg-gradient-to-br from-surface via-surface-ice to-surface-sky py-section-lg border-b border-outline-subtle"
     >
+      {/* Screen-readable channel activation state metadata */}
+      <div className="sr-only" aria-hidden="true">
+        {INSTITUTION_PILLARS.map((p, idx) => (
+          <span
+            key={p.id}
+            id={`eco-river-${idx}`}
+            data-active={activeIndex === idx ? 'true' : 'false'}
+          />
+        ))}
+      </div>
+
       <div className="max-w-[1440px] mx-auto px-lg lg:px-2xl py-md">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-xl">
           {/* LEFT ZONE (~23%): Editorial Introduction */}
@@ -135,100 +65,22 @@ export const RiverEcosystem: React.FC = () => {
             </p>
           </div>
 
-          {/* CENTRE ZONE (~52%): Desktop Radial Rivers + Responsive Mobile Ecosystem */}
-          <div className="w-full lg:w-[52%] relative lg:min-h-[480px] flex flex-col items-center justify-center">
-            {/* Desktop Organic Rivers SVG */}
-            <svg
-              className="pointer-events-none absolute inset-0 w-full h-full hidden lg:block"
-              viewBox="0 0 760 480"
-              fill="none"
-              preserveAspectRatio="xMidYMid meet"
-              aria-hidden="true"
-            >
-              <defs>
-                {DESKTOP_RIVERS.map((r) => (
-                  <linearGradient
-                    key={r.gradId}
-                    id={r.gradId}
-                    x1={r.x1}
-                    y1={r.y1}
-                    x2={r.x2}
-                    y2={r.y2}
-                    gradientUnits="userSpaceOnUse"
-                  >
-                    <stop offset="0%" stopColor="#06448F" />
-                    <stop offset="48%" stopColor="#075BB5" />
-                    <stop offset="85%" stopColor="#00BCE4" />
-                    <stop offset="100%" stopColor="#38BDF8" />
-                  </linearGradient>
-                ))}
-                <linearGradient id="ecoQuietRiver" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#7DD3FC" stopOpacity="0.65" />
-                  <stop offset="55%" stopColor="#BAE6FD" stopOpacity="0.78" />
-                  <stop offset="100%" stopColor="#E0F2FE" stopOpacity="0.55" />
-                </linearGradient>
-              </defs>
+          {/* CENTRE ZONE (~52%): 2D Custom GLSL Shallow-Water Ecosystem + Institutional Anchors */}
+          <div className="w-full lg:w-[52%] relative">
+            {isDesktop ? (
+              <div className="relative w-full h-[480px]">
+                {/* Real-time 2D GLSL Shallow-Water Shader Layer */}
+                <RealisticRiverCanvas
+                  preset="ecosystem-desktop"
+                  activeBranch={activeIndex}
+                  speed={1.2}
+                  className="absolute inset-0 w-full h-full"
+                />
 
-              {DESKTOP_RIVERS.map((river) => {
-                const isActive = activeIndex === river.id;
-                return (
-                  <g
-                    key={river.id}
-                    id={`eco-river-${river.id}`}
-                    className="eco-river"
-                    data-active={isActive && inView ? 'true' : 'false'}
-                  >
-                    <path
-                      className="river-bank"
-                      d={river.main}
-                      stroke="#BAE6FD"
-                      strokeWidth={isActive ? 34 : 28}
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                    <path
-                      className="river-body"
-                      d={river.main}
-                      stroke={isActive ? `url(#${river.gradId})` : 'url(#ecoQuietRiver)'}
-                      strokeWidth={isActive ? 16 : 14}
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                    <path
-                      className={`river-body ${isActive && inView ? 'river-current-flow' : ''}`}
-                      d={river.sub}
-                      stroke="#00BCE4"
-                      strokeWidth={isActive ? 5.5 : 3}
-                      strokeDasharray={isActive ? '72 48' : undefined}
-                      strokeLinecap="round"
-                      fill="none"
-                      opacity={isActive ? 0.65 : 0.3}
-                    />
-                    <path
-                      className="river-glint"
-                      d={river.glint}
-                      stroke="#FFFFFF"
-                      strokeWidth={isActive ? 2.5 : 1.75}
-                      strokeDasharray="76 44"
-                      strokeLinecap="round"
-                      fill="none"
-                      opacity={isActive ? 0.68 : 0.35}
-                    />
-                  </g>
-                );
-              })}
-            </svg>
-
-            {/* Desktop 3-Column Unboxed Nodes */}
-            <div className="relative z-10 w-full hidden lg:grid grid-cols-3 items-center gap-md py-md">
-              <div className="flex flex-col gap-2xl items-end">
-                {renderNodeButton(0)}
-                {renderNodeButton(1)}
-              </div>
-
-              <div className="flex items-center justify-center py-md">
+                {/* Central Official SPAN Symbol Source */}
                 <div
-                  className="w-40 h-40 rounded-full flex items-center justify-center p-md bg-[radial-gradient(circle,rgba(255,255,255,0.98)_48%,rgba(224,242,254,0.65)_78%,transparent_100%)]"
+                  style={{ left: '50%', top: '50%', transform: 'translate(-50%, -50%)' }}
+                  className="absolute z-10 w-32 h-32 rounded-full flex items-center justify-center p-md bg-white/92 backdrop-blur-sm border border-sky-accent/60 shadow-sm"
                   title="Official SPAN Welfare Charitable Trust Symbol"
                 >
                   <picture>
@@ -237,95 +89,110 @@ export const RiverEcosystem: React.FC = () => {
                       src={SITE_CONFIG.logos.symbolOnlyFallback}
                       alt="Official SPAN Welfare Charitable Trust Symbol"
                       className="w-full h-full object-contain"
-                      width={128}
-                      height={80}
+                      width={112}
+                      height={70}
                     />
                   </picture>
                 </div>
-              </div>
 
-              <div className="flex flex-col gap-2xl items-start">
-                {renderNodeButton(2)}
-                {renderNodeButton(3)}
-              </div>
-            </div>
-
-            {/* Mobile & Tablet Compact Interactive Ecosystem (< lg) */}
-            <div className="w-full lg:hidden flex flex-col items-center gap-md py-sm">
-              <div className="w-28 h-28 rounded-full flex items-center justify-center p-md bg-[radial-gradient(circle,rgba(255,255,255,0.98)_50%,rgba(224,242,254,0.6)_82%,transparent_100%)]">
-                <picture>
-                  <source srcSet={SITE_CONFIG.logos.symbolOnly} type="image/webp" />
-                  <img
-                    src={SITE_CONFIG.logos.symbolOnlyFallback}
-                    alt="Official SPAN Welfare Charitable Trust Symbol"
-                    className="w-full h-full object-contain"
-                  />
-                </picture>
-              </div>
-
-              {/* Compact Mobile River Branches SVG */}
-              <svg
-                className="w-full max-w-sm h-14"
-                viewBox="0 0 360 56"
-                fill="none"
-                preserveAspectRatio="xMidYMid meet"
-                aria-hidden="true"
-              >
-                {[45, 135, 225, 315].map((tx, idx) => {
-                  const isActive = activeIndex === idx;
-                  const pathD = `M180,2 C180,26 ${tx},24 ${tx},54`;
-                  return (
-                    <g key={tx}>
-                      <path
-                        d={pathD}
-                        stroke={isActive ? '#075BB5' : '#BAE6FD'}
-                        strokeWidth={isActive ? 6 : 3.5}
-                        strokeLinecap="round"
-                      />
-                      {isActive && (
-                        <path
-                          d={pathD}
-                          stroke="#00BCE4"
-                          strokeWidth="2"
-                          strokeDasharray="10 8"
-                          strokeLinecap="round"
-                          className={inView ? 'timeline-water-flow' : ''}
-                        />
-                      )}
-                    </g>
-                  );
-                })}
-              </svg>
-
-              <div className="w-full grid grid-cols-2 gap-sm">
+                {/* Four Interactive Institutional Endpoints Mounted Cleanly Over River Pools */}
                 {INSTITUTION_PILLARS.map((pillar, idx) => {
+                  const pos = NODE_POSITIONS[idx];
                   const isActive = activeIndex === idx;
                   return (
                     <button
                       key={pillar.id}
                       type="button"
-                      data-eco-mobile-node={idx}
+                      data-eco-node={idx}
                       aria-pressed={isActive}
                       onClick={() => setActiveIndex(idx)}
-                      className={`flex flex-col items-center justify-center gap-xs py-sm px-xs border-b-2 transition-colors ${isActive ? 'border-accent-cyan bg-white/60' : 'border-outline-subtle/60'
-                        }`}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      onFocus={() => setActiveIndex(idx)}
+                      style={{ left: pos.left, top: pos.top, transform: 'translate(-50%, -50%)' }}
+                      className={`eco-node group absolute z-10 flex items-center gap-sm px-sm py-xs rounded-lg backdrop-blur-md border transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${
+                        isActive
+                          ? 'bg-white/95 border-accent-cyan shadow-md scale-[1.04]'
+                          : 'bg-white/85 border-outline-subtle/90 hover:bg-white/95 hover:border-secondary/60'
+                      }`}
                     >
                       <img
                         src={pillar.logo}
                         alt={pillar.logoAlt}
-                        className="h-8 w-auto max-w-[120px] object-contain"
+                        className="h-9 w-auto max-w-[145px] object-contain shrink-0"
                       />
-                      <span
-                        className={`font-label text-label-sm ${isActive ? 'text-primary' : 'text-muted'
+                      {pillar.id === 'mcci' ? (
+                        <span
+                          className={`font-headline text-label-lg leading-tight ${
+                            isActive ? 'text-primary' : 'text-on-surface'
                           }`}
-                      >
-                        {pillar.name}
-                      </span>
+                        >
+                          MCCI
+                        </span>
+                      ) : (
+                        <span className="sr-only">{pillar.name}</span>
+                      )}
                     </button>
                   );
                 })}
               </div>
-            </div>
+            ) : (
+              /* Compact Mobile Interactive 2D GLSL River Branching (< lg) */
+              <div className="w-full flex flex-col items-center gap-sm py-xs">
+                <div className="relative w-full h-56">
+                  <RealisticRiverCanvas
+                    preset="ecosystem-mobile"
+                    activeBranch={activeIndex}
+                    speed={1.2}
+                    className="absolute inset-0 w-full h-full"
+                  />
+                  <div
+                    style={{ left: '50%', top: '16%', transform: 'translate(-50%, -50%)' }}
+                    className="absolute z-10 w-24 h-24 rounded-full flex items-center justify-center p-sm bg-white/92 backdrop-blur-sm border border-sky-accent/60 shadow-sm"
+                  >
+                    <picture>
+                      <source srcSet={SITE_CONFIG.logos.symbolOnly} type="image/webp" />
+                      <img
+                        src={SITE_CONFIG.logos.symbolOnlyFallback}
+                        alt="Official SPAN Welfare Charitable Trust Symbol"
+                        className="w-full h-full object-contain"
+                      />
+                    </picture>
+                  </div>
+                </div>
+
+                <div className="w-full grid grid-cols-2 gap-sm">
+                  {INSTITUTION_PILLARS.map((pillar, idx) => {
+                    const isActive = activeIndex === idx;
+                    return (
+                      <button
+                        key={pillar.id}
+                        type="button"
+                        data-eco-node={idx}
+                        data-eco-mobile-node={idx}
+                        aria-pressed={isActive}
+                        onClick={() => setActiveIndex(idx)}
+                        className={`flex flex-col items-center justify-center gap-xs py-sm px-xs border-b-2 transition-colors ${
+                          isActive ? 'border-accent-cyan bg-white/80' : 'border-outline-subtle/70'
+                        }`}
+                      >
+                        <img
+                          src={pillar.logo}
+                          alt={pillar.logoAlt}
+                          className="h-8 w-auto max-w-[120px] object-contain"
+                        />
+                        <span
+                          className={`font-label text-label-sm ${
+                            isActive ? 'text-primary' : 'text-muted'
+                          }`}
+                        >
+                          {pillar.name}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* RIGHT ZONE (~25%): Selected Institution Editorial Showcase */}

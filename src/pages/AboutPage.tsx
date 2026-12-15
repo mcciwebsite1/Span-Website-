@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { PageHero } from '../components/layout/PageHero';
 import { CURRENT_TRUSTEES, FOUNDING_TRUSTEES_1991 } from '../data/trustees';
+import { RealisticRiverCanvas } from '../components/shared/RealisticRiverCanvas';
 import { usePageMeta } from '../utils/seo';
 
 export const AboutPage: React.FC = () => {
@@ -242,28 +243,11 @@ export const AboutPage: React.FC = () => {
         id="history-bridge"
         className="relative overflow-hidden bg-gradient-to-r from-surface-ice via-surface-sky to-surface-ice py-section border-b border-outline-subtle"
       >
-        <svg
-          className="pointer-events-none absolute inset-0 w-full h-full opacity-55"
-          viewBox="0 0 1440 260"
-          fill="none"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M-40 180 C 320 90, 640 240, 1020 120 C 1220 60, 1360 150, 1480 100"
-            stroke="#7DD3FC"
-            strokeWidth="28"
-            strokeOpacity="0.35"
-            strokeLinecap="round"
-          />
-          <path
-            d="M-40 180 C 320 90, 640 240, 1020 120 C 1220 60, 1360 150, 1480 100"
-            stroke="#00BCE4"
-            strokeWidth="2.5"
-            strokeDasharray="10 8"
-            strokeLinecap="round"
-          />
-        </svg>
+        <RealisticRiverCanvas
+          preset="divider-wave"
+          speed={1.1}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 opacity-85"
+        />
 
         <div className="relative z-10 max-w-[1280px] mx-auto px-lg lg:px-xl flex flex-col lg:flex-row lg:items-center justify-between gap-xl">
           <div className="flex flex-col gap-sm max-w-2xl">
