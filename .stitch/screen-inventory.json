@@ -1,0 +1,124 @@
+{
+  "projectId": "3341879018429027231",
+  "projectTitle": "Span Website Design",
+  "totalScreens": 11,
+  "designSystemNode": "node_2527097642846293453",
+  "screens": [
+    {
+      "reference": "SPAN-01 + SPAN-02",
+      "nodeId": "node_15027784321529494720",
+      "exportFolder": "screen_1_1",
+      "approvedFile": "designs/approved/SPAN-01_02_homepage_hero_ecosystem.html",
+      "title": "SPAN Welfare Charitable Trust — Pune (Est. 1991)",
+      "dimensions": { "width": 1280, "height": 2945 },
+      "intendedRoute": "/ (Hero, Ecosystem, Heritage, Governance)"
+    },
+    {
+      "reference": "SPAN-03",
+      "nodeId": "node_326219772984894892",
+      "exportFolder": "screen_1_2",
+      "approvedFile": "designs/approved/SPAN-03_historical_timeline.html",
+      "title": "Historical Timeline — SPAN Welfare Charitable Trust, Pune",
+      "dimensions": { "width": 1280, "height": 4658 },
+      "intendedRoute": "/ (River of Time section) & /about#history"
+    },
+    {
+      "reference": "SPAN-04",
+      "nodeId": "node_2529804683881663855",
+      "exportFolder": "homepagelower.html",
+      "approvedFile": "designs/approved/SPAN-04_homepage_lower.html",
+      "title": "SPAN Welfare Charitable Trust — Homepage (Lower Sections)",
+      "dimensions": { "width": 1280, "height": 5329 },
+      "intendedRoute": "/ (About, Founder, Initiatives, Directory, Impact, Documentary, News, Volunteer, Footer) + /impact + /news"
+    },
+    {
+      "reference": "SPAN-05",
+      "nodeId": "node_9674821450482297200",
+      "exportFolder": "aboutspan.html",
+      "approvedFile": "designs/approved/SPAN-05_about_span.html",
+      "title": "About SPAN — SPAN Welfare Charitable Trust, Pune",
+      "dimensions": { "width": 1280, "height": 5176 },
+      "intendedRoute": "/about"
+    },
+    {
+      "reference": "SPAN-06",
+      "nodeId": "node_11326443094616155545",
+      "exportFolder": "screen_1_3",
+      "approvedFile": "designs/approved/SPAN-06_our_initiatives.html",
+      "title": "Our Initiatives — SPAN Welfare Charitable Trust, Pune",
+      "dimensions": { "width": 1280, "height": 3807 },
+      "intendedRoute": "/initiatives"
+    },
+    {
+      "reference": "SPAN-07",
+      "nodeId": "node_3497424178644702066",
+      "exportFolder": "mcci.html",
+      "approvedFile": "designs/approved/SPAN-07_mcci.html",
+      "title": "MCCI — SPAN Welfare Charitable Trust, Pune",
+      "dimensions": { "width": 1280, "height": 3198 },
+      "intendedRoute": "/initiatives/mcci"
+    },
+    {
+      "reference": "SPAN-08",
+      "nodeId": "node_7761482837788771370",
+      "exportFolder": "spaninternationalacademy.html",
+      "approvedFile": "designs/approved/SPAN-08_span_international_academy.html",
+      "title": "SPAN International Academy — SPAN Welfare Charitable Trust, Pune",
+      "dimensions": { "width": 1280, "height": 4372 },
+      "intendedRoute": "/initiatives/span-international-academy"
+    },
+    {
+      "reference": "SPAN-09",
+      "nodeId": "node_11774556815947340197",
+      "exportFolder": "darulqaza.html",
+      "approvedFile": "designs/approved/SPAN-09_darul_qaza.html",
+      "title": "Darul Qaza — SPAN Welfare Charitable Trust, Pune",
+      "dimensions": { "width": 1280, "height": 4647 },
+      "intendedRoute": "/initiatives/darul-qaza"
+    },
+    {
+      "reference": "SPAN-10",
+      "nodeId": "node_3914879858574342228",
+      "exportFolder": "spannikah.html",
+      "approvedFile": "designs/approved/SPAN-10_span_nikah.html",
+      "title": "SPAN Nikah — Marriage Information Service · SPAN Welfare Charitable Trust, Pune",
+      "dimensions": { "width": 1280, "height": 4001 },
+      "intendedRoute": "/initiatives/span-nikah"
+    },
+    {
+      "reference": "SPAN-11",
+      "nodeId": "node_5664847584327425873",
+      "exportFolder": "educationscholarships.html",
+      "approvedFile": "designs/approved/SPAN-11_education_scholarships.html",
+      "title": "Education Scholarships — SPAN Welfare Charitable Trust, Pune",
+      "dimensions": { "width": 1280, "height": 4437 },
+      "intendedRoute": "/initiatives/scholarships"
+    },
+    {
+      "reference": "SPAN-12",
+      "nodeId": "node_1833854265040884893",
+      "exportFolder": "contact.html",
+      "approvedFile": "designs/approved/SPAN-12_contact.html",
+      "title": "Contact & Get Involved — SPAN Welfare Charitable Trust, Pune",
+      "dimensions": { "width": 1280, "height": 3635 },
+      "intendedRoute": "/contact, /get-assistance, /volunteer"
+    }
+  ],
+  "referenceImages": [
+    {
+      "name": "Second_Section_early_diagram.png",
+      "sourceExport": "second_section/screen.png",
+      "role": "Early 6-pill diagram marked by management feedback"
+    },
+    {
+      "name": "Second_Section_wireframe.png",
+      "sourceExport": "image_89ad3e.png/screen.png",
+      "role": "Authoritative 3-column 4-pillar river ecosystem wireframe"
+    },
+    {
+      "name": "Span_Academy_logo_ref.png",
+      "sourceExport": "image_e38f89.png/screen.png",
+      "role": "SPAN International Academy uploaded logo"
+    }
+  ]
+}

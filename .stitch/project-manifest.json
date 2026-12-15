@@ -1,0 +1,147 @@
+{
+  "project": {
+    "name": "projects/3341879018429027231",
+    "projectId": "3341879018429027231",
+    "title": "Span Website Design",
+    "visibility": "PRIVATE",
+    "createTime": "2026-12-12T20:50:29.995713Z",
+    "updateTime": "2026-12-15T10:20:00.921670Z",
+    "projectType": "DESIGN_V2",
+    "origin": "WEB",
+    "thumbnailScreenshot": {
+      "name": "projects/3341879018429027231/files/14285641493389646523"
+    }
+  },
+  "designSystemInstance": {
+    "id": "node_2527097642846293453",
+    "width": 960,
+    "height": 1440,
+    "label": "SPAN Welfare Charitable Trust — Design System",
+    "sourceAsset": "assets/canvas_node_node_2527097642846293453",
+    "type": "DESIGN_SYSTEM_INSTANCE"
+  },
+  "screenInstances": [
+    {
+      "id": "node_15027784321529494720",
+      "sourceScreen": "projects/3341879018429027231/screens/node_15027784321529494720",
+      "htmlFile": "projects/3341879018429027231/files/node_15027784321529494720",
+      "x": 1060,
+      "y": 4705,
+      "width": 1280,
+      "height": 2945,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    },
+    {
+      "id": "node_326219772984894892",
+      "sourceScreen": "projects/3341879018429027231/screens/node_326219772984894892",
+      "htmlFile": "projects/3341879018429027231/files/node_326219772984894892",
+      "x": 2440,
+      "y": 4705,
+      "width": 1280,
+      "height": 4658,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    },
+    {
+      "id": "node_2529804683881663855",
+      "sourceScreen": "projects/3341879018429027231/screens/node_2529804683881663855",
+      "htmlFile": "projects/3341879018429027231/files/node_2529804683881663855",
+      "x": 3820,
+      "y": 4705,
+      "width": 1280,
+      "height": 5329,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    },
+    {
+      "id": "node_9674821450482297200",
+      "sourceScreen": "projects/3341879018429027231/screens/node_9674821450482297200",
+      "htmlFile": "projects/3341879018429027231/files/node_9674821450482297200",
+      "x": 960,
+      "y": 11001,
+      "width": 1280,
+      "height": 5176,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    },
+    {
+      "id": "node_11326443094616155545",
+      "sourceScreen": "projects/3341879018429027231/screens/node_11326443094616155545",
+      "htmlFile": "projects/3341879018429027231/files/node_11326443094616155545",
+      "x": 2340,
+      "y": 11001,
+      "width": 1280,
+      "height": 3807,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    },
+    {
+      "id": "node_3497424178644702066",
+      "sourceScreen": "projects/3341879018429027231/screens/node_3497424178644702066",
+      "htmlFile": "projects/3341879018429027231/files/node_3497424178644702066",
+      "x": 3720,
+      "y": 11001,
+      "width": 1280,
+      "height": 3198,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    },
+    {
+      "id": "node_7761482837788771370",
+      "sourceScreen": "projects/3341879018429027231/screens/node_7761482837788771370",
+      "htmlFile": "projects/3341879018429027231/files/node_7761482837788771370",
+      "x": 960,
+      "y": 16377,
+      "width": 1280,
+      "height": 4372,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    },
+    {
+      "id": "node_11774556815947340197",
+      "sourceScreen": "projects/3341879018429027231/screens/node_11774556815947340197",
+      "htmlFile": "projects/3341879018429027231/files/node_11774556815947340197",
+      "x": 2340,
+      "y": 16377,
+      "width": 1280,
+      "height": 4647,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    },
+    {
+      "id": "node_3914879858574342228",
+      "sourceScreen": "projects/3341879018429027231/screens/node_3914879858574342228",
+      "htmlFile": "projects/3341879018429027231/files/node_3914879858574342228",
+      "x": 3720,
+      "y": 16377,
+      "width": 1280,
+      "height": 4001,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    },
+    {
+      "id": "node_5664847584327425873",
+      "sourceScreen": "projects/3341879018429027231/screens/node_5664847584327425873",
+      "htmlFile": "projects/3341879018429027231/files/node_5664847584327425873",
+      "x": 960,
+      "y": 21224,
+      "width": 1280,
+      "height": 4437,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    },
+    {
+      "id": "node_1833854265040884893",
+      "sourceScreen": "projects/3341879018429027231/screens/node_1833854265040884893",
+      "htmlFile": "projects/3341879018429027231/files/node_1833854265040884893",
+      "x": 2340,
+      "y": 21224,
+      "width": 1280,
+      "height": 3635,
+      "deviceType": "DESKTOP",
+      "importStatus": "BLOCKED_MCP_FRAME_LIMIT"
+    }
+  ],
+  "notes": "Stitch MCP exposed V1 tools (list_projects, get_project, list_screens, get_screen, download_file, list_design_systems) for a DESIGN_V2 project. list_design_systems succeeded. get_screen returned empty screenshot objects. download_file failed with 'inbound JSON-RPC frame exceeded the configured maximum line length'."
+}

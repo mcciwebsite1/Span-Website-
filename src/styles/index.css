@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #102a43;
+    overflow-x: hidden;
+  }
+}
+
+.eco-photo-organic {
+  border-radius: 36px 24px 48px 24px;
+}
+
+@keyframes waterFlowDownstream {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.eco-river .river-bank {
+  opacity: 0.42;
+  transition: opacity 350ms ease;
+}
+
+.eco-river .river-body {
+  opacity: 0.62;
+  transition: opacity 350ms ease;
+}
+
+.eco-river .river-glint {
+  opacity: 0.35;
+  transition: opacity 350ms ease;
+}
+
+.eco-river[data-active='true'] .river-bank {
+  opacity: 0.85;
+}
+
+.eco-river[data-active='true'] .river-body {
+  opacity: 1;
+}
+
+.eco-river[data-active='true'] .river-glint {
+  opacity: 0.9;
+  animation: waterFlowDownstream 2.6s linear infinite;
+}
+
+.eco-river[data-active='true'] .river-current-flow {
+  animation: waterFlowDownstream 3.2s linear infinite;
+}
+
+.timeline-water-flow {
+  animation: waterFlowDownstream 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-river[data-active='true'] .river-glint,
+  .eco-river[data-active='true'] .river-current-flow,
+  .timeline-water-flow {
+    animation: none;
+  }
+}
+
+/* Remove default summary marker across browsers */
+details > summary::-webkit-details-marker {
+  display: none;
+}

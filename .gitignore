@@ -1,0 +1,15 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & local logs
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Local private working drafts & duplicate raw Stitch export dumps
+Assets/
+.stitch/exports/
